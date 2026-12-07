@@ -96,10 +96,10 @@ If `node_modules` is missing, install with `npm ci`. Run `npm run check` (`typec
 
 When the user asks for a new project, follow these steps in order.
 
-- Template: `stefanhacks/<TEMPLATE>`. Keep this line unchanged when renaming a project made from the template, so copies still point at the template.
+- Template: `stefanhacks/pixiClaudeTemplate`. Keep this line unchanged when renaming a project made from the template, so copies still point at the template.
 
 1. **Name.** Projects are named `cl-<greek letter>`, in this order: `alpha`, `beta`, `gamma`, `delta`, `epsilon`, `zeta`, `eta`, `theta`, `iota`, `kappa`, `lambda`, `mu`, `nu`, `xi`, `omicron`, `pi`, `rho`, `sigma`, `tau`, `upsilon`, `phi`, `chi`, `psi`, `omega`. Use the next free one. If you can't check which names exist, ask the user for the last one used.
-2. **Creation link.** Give the user `https://github.com/new?template_owner=stefanhacks&template_name=<TEMPLATE>&owner=stefanhacks&name=cl-<letter>`. If the name doesn't pre-fill, the user types it on `https://github.com/stefanhacks/<TEMPLATE>/generate`.
+2. **Creation link.** Give the user `https://github.com/new?template_owner=stefanhacks&template_name=pixiClaudeTemplate&owner=stefanhacks&name=cl-<letter>`. If the name doesn't pre-fill, the user types it on `https://github.com/stefanhacks/pixiClaudeTemplate/generate`.
 3. **Remind the user of the manual steps.** List all of them; Claude can't do these:
    - Create the repository from the link.
    - GitHub access: if the Claude GitHub App only has access to selected repositories, add the new one at https://github.com/apps/claude/installations/select_target.
