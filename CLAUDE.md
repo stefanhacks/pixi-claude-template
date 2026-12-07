@@ -1,4 +1,4 @@
-# eeiriee
+# pixi-claude-template
 
 Browser game client. Vite + TypeScript + Pixi.js (`pixi.js` is the only runtime dependency).
 
@@ -54,6 +54,7 @@ If `node_modules` is missing, install with `npm ci`. Run `npm run check` (`typec
 ## Netlify
 
 - Site: `eeiriee`. Config lives in `netlify.toml` (build `npm run build`, publish `dist`, Node 22).
+- The Netlify site still has the repo's old name, `eeiriee`. Remind the user to rename it to match `pixi-claude-template`; once they confirm, update the site name and every `eeiriee` URL in this file and `README.md`.
 - Deploys go through PRs: branch deploys are not enabled, so only PRs get a preview. There is no `https://<branch>--eeiriee.netlify.app` link.
 - PR preview: `https://deploy-preview-<pr-number>--eeiriee.netlify.app`
 - Production (builds from `main`): `https://eeiriee.netlify.app`
@@ -62,7 +63,7 @@ If `node_modules` is missing, install with `npm ci`. Run `npm run check` (`typec
   ```md
   Auto Delete Branches: https://deploy-preview-3--eeiriee.netlify.app
 
-  PR: https://github.com/stefanhacks/eeiriee/pull/3
+  PR: https://github.com/stefanhacks/pixi-claude-template/pull/3
 
   ---
   ```
@@ -91,3 +92,22 @@ If `node_modules` is missing, install with `npm ci`. Run `npm run check` (`typec
   - `fix:` commits focused only on hotfixes and tests.
   - `pcr:` commits added after a review (post code review), including fixes from reviewing agents. Applies whether or not the PR is a draft.
   - `mrg:` the squash-merge commit on `main`, titled after the PR with its number, e.g. `mrg: auto delete branches (#3)`.
+
+## New project from template
+
+When the user asks for a new project, follow these steps in order.
+
+- Template: `stefanhacks/pixi-claude-template`. Keep this line unchanged when renaming a project made from the template, so copies still point at the template.
+
+1. **Name.** Projects are named `cl-<greek letter>`, in this order: `alpha`, `beta`, `gamma`, `delta`, `epsilon`, `zeta`, `eta`, `theta`, `iota`, `kappa`, `lambda`, `mu`, `nu`, `xi`, `omicron`, `pi`, `rho`, `sigma`, `tau`, `upsilon`, `phi`, `chi`, `psi`, `omega`. Use the next free one. If you can't check which names exist, ask the user for the last one used.
+2. **Creation link.** Give the user `https://github.com/new?template_owner=stefanhacks&template_name=pixi-claude-template&owner=stefanhacks&name=cl-<letter>`. If the name doesn't pre-fill, the user types it on `https://github.com/stefanhacks/pixi-claude-template/generate`.
+3. **Remind the user of the manual steps.** List all of them; Claude can't do these:
+   - Create the repository from the link.
+   - GitHub access: if the Claude GitHub App only has access to selected repositories, add the new one at https://github.com/apps/claude/installations/select_target.
+   - Netlify site: create a site linked to the new repository, named after it, with deploy previews on and branch deploys off.
+   - GitHub settings, which a template copy doesn't inherit: branch protection on `main`, auto-delete head branches, squash merging.
+4. **Wait.** Do nothing else, and don't test access, until the user confirms every step above is done.
+5. **Open a session.** Start a new Claude Code session on `https://github.com/stefanhacks/cl-<letter>` if you have a tool for it. Otherwise tell the user to start one at https://claude.ai/code with that repository selected. Its first message asks it to:
+   - Check access: push a `cl-` branch, open a draft PR, and confirm the Netlify deploy preview appears.
+   - In that PR, replace the old project name with `cl-<letter>` in `package.json`, `package-lock.json` (`npm install --package-lock-only`), `README.md`, `index.html`, and `CLAUDE.md` (title, Netlify site, URLs, examples), leaving the template line in this section unchanged.
+   - Report anything that failed, naming the manual step it points to.
