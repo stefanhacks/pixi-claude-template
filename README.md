@@ -1,4 +1,4 @@
-# pixiClaudeTemplate
+# pixi-claude-template
 
 Browser game client built with Vite, TypeScript and Pixi.js (the only runtime dependency).
 
