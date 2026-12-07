@@ -19,10 +19,10 @@ Node 22 (see `.nvmrc`).
 
 ## Deploys
 
-Netlify builds `main` and every PR (`netlify.toml`); branch deploys are off. The site is still named `eeiriee`:
+The template itself isn't deployed. Each project made from it gets its own Netlify site named after its repository, which builds `main` and every PR (`netlify.toml`); branch deploys are off:
 
-- Production (`main`): https://eeiriee.netlify.app
-- PR preview: `https://deploy-preview-<pr-number>--eeiriee.netlify.app`
+- Production (`main`): `https://<repo>.netlify.app`
+- PR preview: `https://deploy-preview-<pr-number>--<repo>.netlify.app`
 
 ## License
 
