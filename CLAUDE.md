@@ -1,4 +1,4 @@
-# eeiriee
+# pixiClaudeTemplate
 
 Browser game client. Vite + TypeScript + Pixi.js (`pixi.js` is the only runtime dependency).
 
@@ -54,6 +54,7 @@ If `node_modules` is missing, install with `npm ci`. Run `npm run check` (`typec
 ## Netlify
 
 - Site: `eeiriee`. Config lives in `netlify.toml` (build `npm run build`, publish `dist`, Node 22).
+- The Netlify site still has the repo's old name, `eeiriee`. Remind the user to rename it to match `pixiClaudeTemplate`; once they confirm, update the site name and every `eeiriee` URL in this file and `README.md`.
 - Deploys go through PRs: branch deploys are not enabled, so only PRs get a preview. There is no `https://<branch>--eeiriee.netlify.app` link.
 - PR preview: `https://deploy-preview-<pr-number>--eeiriee.netlify.app`
 - Production (builds from `main`): `https://eeiriee.netlify.app`
@@ -62,7 +63,7 @@ If `node_modules` is missing, install with `npm ci`. Run `npm run check` (`typec
   ```md
   Auto Delete Branches: https://deploy-preview-3--eeiriee.netlify.app
 
-  PR: https://github.com/stefanhacks/eeiriee/pull/3
+  PR: https://github.com/stefanhacks/pixiClaudeTemplate/pull/3
 
   ---
   ```

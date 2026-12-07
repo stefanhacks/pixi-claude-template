@@ -1,4 +1,4 @@
-# eeiriee
+# pixiClaudeTemplate
 
 Browser game client built with Vite, TypeScript and Pixi.js (the only runtime dependency).
 
@@ -19,10 +19,9 @@ Node 22 (see `.nvmrc`).
 
 ## Deploys
 
-Netlify builds every branch and PR (`netlify.toml`):
+Netlify builds `main` and every PR (`netlify.toml`); branch deploys are off. The site is still named `eeiriee`:
 
 - Production (`main`): https://eeiriee.netlify.app
-- Branch preview: `https://<branch>--eeiriee.netlify.app`
 - PR preview: `https://deploy-preview-<pr-number>--eeiriee.netlify.app`
 
 ## License
