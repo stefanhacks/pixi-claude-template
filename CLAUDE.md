@@ -53,22 +53,23 @@ If `node_modules` is missing, install with `npm ci`. Run `npm run check` (`typec
 
 ## Netlify
 
-- Site: `eeiriee`. Config lives in `netlify.toml` (build `npm run build`, publish `dist`, Node 22).
-- The Netlify site still has the repo's old name, `eeiriee`. Remind the user to rename it to match `pixi-claude-template`; once they confirm, update the site name and every `eeiriee` URL in this file and `README.md`.
-- Deploys go through PRs: branch deploys are not enabled, so only PRs get a preview. There is no `https://<branch>--eeiriee.netlify.app` link.
-- PR preview: `https://deploy-preview-<pr-number>--eeiriee.netlify.app`
-- Production (builds from `main`): `https://eeiriee.netlify.app`
+- `<repo>` below is the repository name, the same as this file's title.
+- The template repository (`pixi-claude-template`) has no Netlify site. Only projects made from it are deployed, each to its own site named `<repo>`. Config lives in `netlify.toml` (build `npm run build`, publish `dist`, Node 22).
+- Deploys go through PRs: branch deploys are not enabled, so only PRs get a preview.
+- PR preview: `https://deploy-preview-<pr-number>--<repo>.netlify.app`
+- Production (builds from `main`): `https://<repo>.netlify.app`
 - Start every answer with a header: the task name and the PR preview link of the current branch's PR, then the GitHub PR link, then a horizontal rule. The task name is the branch name without `cl-`, in title case. With a working branch but no open PR yet, use the production link and omit the PR line. With no working branch, use the production link. Nothing else in the header: no notes on build status.
 
   ```md
-  Auto Delete Branches: https://deploy-preview-3--eeiriee.netlify.app
+  Spin Button: https://deploy-preview-3--cl-alpha.netlify.app
 
-  PR: https://github.com/stefanhacks/pixi-claude-template/pull/3
+  PR: https://github.com/stefanhacks/cl-alpha/pull/3
 
   ---
   ```
 
   Keep the blank lines: without them Markdown merges the two link lines into one, and turns the line above `---` into a heading.
+- In the template repository there are no Netlify links. The header's first line is the task name alone, or `https://github.com/stefanhacks/pixi-claude-template` with no working branch, and the merge check skips the deploy preview (conflicts and `npm run check` only).
 - If the user pastes a failed build log, find the cause first, then fix it.
 
 ## Working rules
@@ -109,5 +110,5 @@ When the user asks for a new project, follow these steps in order.
 4. **Wait.** Do nothing else, and don't test access, until the user confirms every step above is done.
 5. **Open a session.** Start a new Claude Code session on `https://github.com/stefanhacks/cl-<letter>` if you have a tool for it. Otherwise tell the user to start one at https://claude.ai/code with that repository selected. Its first message asks it to:
    - Check access: push a `cl-` branch, open a draft PR, and confirm the Netlify deploy preview appears.
-   - In that PR, replace the old project name with `cl-<letter>` in `package.json`, `package-lock.json` (`npm install --package-lock-only`), `README.md`, `index.html`, and `CLAUDE.md` (title, Netlify site, URLs, examples), leaving the template line in this section unchanged.
+   - In that PR, replace the old project name with `cl-<letter>` in `package.json`, `package-lock.json` (`npm install --package-lock-only`), `README.md`, `index.html`, and the `CLAUDE.md` title, leaving every other mention of `pixi-claude-template` in `CLAUDE.md` unchanged.
    - Report anything that failed, naming the manual step it points to.
